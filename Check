@@ -1,0 +1,29 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+-- ฟังก์ชันเช็คตำแหน่งและ part ที่ยืนอยู่
+local function checkPosition()
+    local pos = hrp.Position
+    print("Position of HumanoidRootPart:", pos)
+
+    -- ยิง Raycast ลงพื้น 10 studs ลงไป
+    local rayOrigin = pos
+    local rayDirection = Vector3.new(0, -10, 0)
+
+    local raycastParams = RaycastParams.new()
+    raycastParams.FilterDescendantsInstances = {character}  -- ไม่ให้ชนตัวเอง
+    raycastParams.FilterType = Enum.RaycastFilterType.Blacklist
+
+    local result = workspace:Raycast(rayOrigin, rayDirection, raycastParams)
+    if result then
+        print("ยืนอยู่บน Part:", result.Instance:GetFullName())
+        print("ตำแหน่งกระทบ:", result.Position)
+    else
+        print("ไม่เจอพื้นหรือ Part ที่ยืนอยู่")
+    end
+end
+
+-- เรียกใช้ฟังก์ชันนี้เมื่อเรียก
+checkPosition()
